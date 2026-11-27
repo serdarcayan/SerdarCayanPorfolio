@@ -86,8 +86,8 @@ const ProjectCard = ({ project, onViewDetails }: ProjectCardProps) => {
       : Code2;
   const visualStyle = isPowerProject
     ? {
-      background: "from-amber-50 via-orange-50 to-slate-100",
-      accent: "text-amber-700",
+        background: "from-amber-50 via-orange-50 to-slate-100",
+        accent: "text-amber-700",
         label: "GÜÇ / GÖMÜLÜ",
       }
     : isMobileProject
@@ -222,6 +222,24 @@ const ProjectDetailsModal = ({
           <X size={20} aria-hidden="true" />
         </button>
 
+        <div className="my-2 shadow-sm rounded-xl  sm:my-3">
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`${project.title} project preview`}
+              className="h-44 w-full rounded-xl object-cover sm:h-60"
+            />
+          ) : (
+            <div className="flex h-44 w-full items-center justify-center rounded-xl bg-[#d2d2d7] sm:h-60">
+              <Code2
+                size={32}
+                aria-hidden="true"
+                className="stroke-[#6e6e73]"
+              />
+            </div>
+          )}
+        </div>
+
         <p className="pr-12 text-xs font-semibold tracking-[0.2em] text-[#6e6e73]">
           {project.number} / {project.category}
         </p>
@@ -296,7 +314,7 @@ const ProjectDetailsModal = ({
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-white/70 hover:bg-white/90 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-300"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-white/70 hover:bg-white/90 px-5 py-3 text-sm font-semibold text-[#066079] transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-slate-300"
           >
             GitHub'da görüntüle
             <ExternalLink size={14} aria-hidden="true" />

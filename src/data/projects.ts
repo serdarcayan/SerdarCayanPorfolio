@@ -95,8 +95,97 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: "new-projects",
+    id: "freq-mobile-app",
     number: "03",
+    title: "FREQ Mobile App",
+    category: "MOBİL UYGULAMA / SES TEKNOLOJİSİ",
+    description:
+      "Flutter ve Kotlin ile geliştirilen; Android cihazdaki yerel müzikleri çalan, ekolayzır ve sistem bildirim kontrolleri sunan müzik çalar.",
+    image: `${import.meta.env.BASE_URL}brands/freq-mobile-app.png`,
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Riverpod",
+      "Kotlin",
+      "Android Media3 / ExoPlayer",
+      "Android MediaSession",
+      "SharedPreferences",
+    ],
+    features: [
+      "Android MediaStore üzerinden yerel müzikleri listeleme, arama ve sıralama",
+      "Arka planda oynatma, çalma kuyruğu ve önceki/sonraki kontrolleri",
+      "Bildirim ve sistem medya kontrolleri",
+      "7 bant ekolayzır ve oynatma hızı ayarı",
+      "Albüm kapağı ve mini oynatıcı",
+      "Kullanıcı tercihleri ile son çalınan parçayı kalıcı saklama",
+      "Müzik sesini kesmeyen animasyonlu video arka planı",
+    ],
+    overview:
+      "FREQ, Android cihazlardaki yerel müzik kütüphanesini tarayıp çalan bir müzik uygulamasıdır. Flutter arayüzü, Kotlin tabanlı Android oynatma servisiyle birlikte çalışır.",
+    problem:
+      "Yerel müzikleri arayıp çalarken oynatma durumu, sistem bildirimleri ve kullanıcı tercihlerinin uygulama ekranları arasında tutarlı kalması gerekiyordu.",
+    solution:
+      "Flutter ve Riverpod ile müzik kütüphanesi, oynatma kuyruğu ve kullanıcı tercihlerini yöneten bir arayüz geliştirdim. Android tarafında MediaStore ile parça bilgileri alınır; Media3 ExoPlayer oynatımı ve Android medya bildirimleri yerel Kotlin servisi üzerinden yönetilir.",
+    architecture:
+      "Arayüz ve uygulama durumu: Flutter, Dart ve Riverpod. Yerel medya keşfi ve oynatma: Kotlin, Android MediaStore ve Media3 ExoPlayer. Flutter ile Android arasındaki iletişim MethodChannel üzerinden; bildirim kontrolleri MediaSession ile sağlanır. Kullanıcı tercihleri SharedPreferences içinde saklanır.",
+    result:
+      "Yerel müzik kütüphanesini arama ve sıralama, arka plan oynatımı, sistem bildirim kontrolleri ve kalıcı tercihlerle bir araya getiren Android müzik çalar geliştirdim.",
+    github: "https://github.com/serdarcayan/freq",
+    featured: true,
+  },
+  {
+    id: "bomcad",
+    number: "02",
+    title: "BOMCad – Elektronik Komponent Yönetim Sistemi",
+    category: "ELEKTRONİK TASARIM / YAZILIM",
+    description:
+      "KiCad projelerinden otomatik BOM oluşturan, elektronik komponentleri, stokları ve proje maliyetlerini yöneten çevrimdışı mobil uygulama.",
+    image: `${import.meta.env.BASE_URL}brands/BOMCad.png`,
+    technologies: [
+      "Flutter",
+      "Dart",
+      "Python",
+      "KiCad Integration",
+      "KiCad Python BOM Generator",
+      "FastAPI",
+      "SQLite",
+      "Drift ORM",
+      "JSON",
+      "REST API",
+    ],
+    features: [
+      "KiCad şematiklerinden otomatik BOM oluşturma",
+      "Komponentleri özelliklerine göre gruplandırma",
+      "Reference, Value ve Footprint bilgilerini çıkarma",
+      "Üretici ve Manufacturer Part Number (MPN) desteği",
+      "JSON tabanlı BOM dışa ve içe aktarma",
+      "Wi-Fi üzerinden yerel cihaz senkronizasyonu",
+      "Çevrimdışı çalışma ve yerel veri saklama",
+      "Elektronik komponent envanter yönetimi",
+      "Stok giriş ve çıkış takibi",
+      "Proje bazlı komponent rezervasyonu",
+      "Eksik komponentleri otomatik belirleme",
+      "Tedarikçi ve satın alma yönetimi",
+      "Proje bazlı maliyet hesaplama",
+      "Birden fazla projenin ortak stok yönetimi",
+      "BOM sürüm karşılaştırma ve geçmiş takibi",
+    ],
+    overview:
+      "BOMCad, KiCad elektronik tasarım projelerinden Bill of Materials (BOM) listelerini otomatik oluşturarak elektronik komponentlerin yönetimini kolaylaştırmak amacıyla geliştirilen çevrimdışı öncelikli bir yazılım sistemidir. Python tabanlı KiCad entegrasyonu ve Flutter tabanlı Android uygulaması aracılığıyla proje komponentlerini, fiziksel stokları, satın alma ihtiyaçlarını ve maliyetleri tek bir sistem üzerinden yönetmeyi hedefler. Bulut sunucusuna ihtiyaç duymadan yerel veri saklama, JSON dosya aktarımı ve Wi-Fi üzerinden cihazlar arası haberleşme desteği sunar.",
+    problem:
+      "Elektronik projelerde kullanılan komponentlerin takibi, farklı projelerin BOM listelerinin yönetilmesi, mevcut stokların kontrol edilmesi ve eksik parçaların belirlenmesi zaman alıcı süreçlerdir. KiCad tarafından oluşturulan BOM listeleri tek başına fiziksel envanter, ortak stok, satın alma ve proje maliyet yönetimi ihtiyaçlarını karşılamaz. Ayrıca sürekli kullanılabilir bir bulut sunucusuna bağımlı olmayan bir çözüm gereksinimi bulunmaktadır.",
+    solution:
+      "BOMCad, KiCad ile entegre çalışan Python tabanlı BOM oluşturma altyapısı ve Flutter tabanlı Android uygulamasından oluşur. KiCad şematiklerinden komponent bilgilerini çıkararak standartlaştırılmış JSON formatında BOM üretir. Android uygulaması bu verileri yerel SQLite veritabanına aktararak proje ve komponent yönetimini sağlar. Stok giriş-çıkış işlemleri, proje rezervasyonları, eksik komponent analizi, tedarikçi kayıtları ve maliyet hesaplamaları aynı sistem içerisinde gerçekleştirilir. Wi-Fi üzerinden yerel ağ senkronizasyonu ve doğrudan JSON dosya aktarımı sayesinde internet veya bulut sunucusu gerektirmeden çalışır.",
+    architecture:
+      "Sistem üç temel katmandan oluşur. İlk katmanda Python tabanlı KiCad entegrasyonu, şematik verilerini işleyerek komponentleri gruplandırır ve BOMCad JSON formatını üretir. İkinci katmanda Flutter ve Dart ile geliştirilen Android uygulaması, kullanıcı arayüzünü ve iş mantığını yönetir. Üçüncü katmanda Drift ORM ve SQLite kullanılarak projeler, komponentler, stok hareketleri, tedarikçiler ve satın alma kayıtları yerel olarak saklanır. Katmanlar arasındaki veri aktarımı JSON ve isteğe bağlı FastAPI tabanlı yerel REST API üzerinden gerçekleştirilir.",
+    result:
+      "KiCad elektronik tasarım süreçleri ile mobil komponent ve envanter yönetimini bir araya getiren, bulut sunucusuna bağımlı olmayan modüler bir yazılım mimarisi tasarladım. Proje; otomatik BOM oluşturma, JSON tabanlı veri aktarımı, yerel veritabanı, stok yönetimi ve maliyet hesaplama özelliklerini tek bir platformda birleştirmeyi hedefler. Bu çalışma, elektronik tasarım otomasyonu, Python, Flutter ve yerel veri yönetimi alanlarındaki yazılım geliştirme yetkinliklerimi bir araya getirir.",
+    github: "",
+    featured: true,
+  },
+  {
+    id: "new-projects",
+    number: "04",
     title: "Yeni Projeler Çok Yakında",
     category: "YAKINDA",
     description:
